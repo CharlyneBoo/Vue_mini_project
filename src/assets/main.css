@@ -1,35 +1,102 @@
-@import './base.css';
+/* =========================================
+   THÈME SOMBRE - STYLE SPOTIFY
+   ========================================= */
+:root {
+  --bg-main: #121212; /* Fond principal (très noir) */
+  --bg-card: #181818; /* Fond des cartes (un peu plus clair) */
+  --bg-hover: #282828; /* Fond au survol */
+  --text-primary: #ffffff; /* Texte principal (blanc) */
+  --text-secondary: #b3b3b3; /* Texte secondaire (gris clair) */
+  --accent-green: #1db954; /* Vert Spotify (remplace le vert Vue) */
+  --border-color: #333333; /* Bordures subtiles */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family:
+    'Inter',
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  text-align: center;
+  margin: 30px 0;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+}
+
+h2 {
+  font-size: 1.3rem;
+  color: var(--text-primary);
+}
+
+h3 {
+  color: var(--text-secondary);
+  margin-bottom: 15px;
+  padding-left: 5px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 10px;
+}
 
 #app {
-  max-width: 1280px;
+  max-width: 1100px;
   margin: 0 auto;
-  padding: 2rem;
-  font-weight: normal;
+  padding: 20px;
 }
 
-a,
-.green {
-  text-decoration: none;
-  color: hsla(160, 100%, 37%, 1);
-  transition: 0.4s;
-  padding: 3px;
+.summary {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+  margin-bottom: 30px;
+  border-bottom: 2px solid var(--border-color);
+  position: sticky;
+  top: 10px;
+  z-index: 100;
 }
 
-@media (hover: hover) {
-  a:hover {
-    background-color: hsla(160, 100%, 37%, 0.2);
-  }
+.summary h2 {
+  color: var(--text-primary);
 }
 
-@media (min-width: 1024px) {
-  body {
-    display: flex;
-    place-items: center;
-  }
+.summary h2 span,
+.summary strong {
+  color: var(--accent-green);
+}
 
-  #app {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    padding: 0 2rem;
+.columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.col {
+  background-color: var(--bg-card);
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+@media (max-width: 768px) {
+  .columns {
+    grid-template-columns: 1fr;
   }
 }
